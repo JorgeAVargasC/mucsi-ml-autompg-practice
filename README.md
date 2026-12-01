@@ -7,7 +7,7 @@ Regresión de `mpg` (consumo) sobre el dataset Auto MPG con un pipeline de sciki
 ```
 model.py            # constantes, limpieza (prepare_cars) y build_pipeline
 train.py            # descarga datos, CV, entrenamiento final y predicción de ejemplo
-start-mlflow.sh     # levanta el servidor de MLflow
+up.sh     # levanta el servidor de MLflow
 tracking/           # base de datos y artefactos de MLflow (se crea sola)
 ```
 
@@ -24,7 +24,7 @@ pip install -r requirements.txt
 ### Levantar MLflow
 
 ```bash
-bash start-mlflow.sh
+bash up.sh
 ```
 
 UI en `http://localhost:5000`. En Codespaces, el host del puerto reenviado se detecta solo; para usar otro:

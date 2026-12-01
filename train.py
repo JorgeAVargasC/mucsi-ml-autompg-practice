@@ -1,10 +1,16 @@
 import argparse
 import hashlib
 import io
+import json
+from pathlib import Path
+import subprocess
 from urllib.request import urlopen
 
 import pandas as pd
 from sklearn.model_selection import KFold, cross_val_score, train_test_split
+
+import mlflow
+import mlflow.sklearn
 
 from model import EJEMPLO, ENTRADAS, SEED, URL_AUTOS, construir_pipeline
 
@@ -47,15 +53,53 @@ if __name__ == "__main__":
     parser.add_argument("--neighbors", type=int, default=5)
     args = parser.parse_args()
 
-    pipeline, maes, digest, example = train(args.model, args.neighbors)
+    mlflow.set_tracking_uri("https://127.0.0.1:5000")
+    mlflow.set_experiment("AUTO MPG")
+
+    with mlflow.start_run() as run:
+        pipeline, maes, digest, example = train(args.model, args.neighbors)
+        params = {"model:": args.model, "seed": SEED, "folds": 3}
+
+    if args.model == "knn":
+        params["neighbors"] = args.neighbors
+
+    mlflow.log_params(params)
+    mlflow.log_metrics({"mae_cv": float(maes.mean()), "std_cv": float(maes.std())})
+
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+
+    mlflow.set_tags({"git_commit": commit, "data_sha256": digest})
+    mlflow.log_dict({"mae_for_fold": maes.tolist()}, "cv.json")
+
+    info = mlflow.sklearn.log_model(
+        pipeline,
+        name="pipeline",
+        code_paths=["model.py"],
+        input_example=example,
+        pip_requirements=["scikit-learn", "pandas", "mlflow"],
+    )
+
+    candidate = {
+        "run_id": run.info.run_id,
+        "model_uri": info.model_uri,
+        "params": params,
+        "mae_cv": float(maes.mean()),
+        "datos_sha256": digest,
+        "git_commit": commit,
+        "prediction_control": float(pipeline.predict(example)[0]),
+    }
+
+    Path("artifacts").mkdir(exist_ok=True)
+    path = Path("artifacts") / "candidate.json"
+    path.write_text(json.dumps(candidate, indent=2), encoding="utf-8")
 
     print(
         {
             "model": args.model,
             "neighbors": args.neighbors if args.model == "knn" else None,
             "mae_cv": float(maes.mean()),
-            "desviacion": float(maes.std()),
+            "std": float(maes.std()),
             "sha256": digest,
-            "prediccion_ejemplo": float(pipeline.predict(example)[0]),
+            "prediction_example": float(pipeline.predict(example)[0]),
         }
     )
