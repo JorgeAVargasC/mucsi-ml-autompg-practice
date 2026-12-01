@@ -10,7 +10,7 @@ from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardSc
 SEED = 42
 URL_AUTOS = "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv"
 
-ENTRADAS = [
+INPUTS = [
     "cylinders",
     "displacement",
     "horsepower",
@@ -19,7 +19,8 @@ ENTRADAS = [
     "model_year",
     "origin",
 ]
-NUMERICAS = [
+
+NUMERICS = [
     "cylinders",
     "displacement",
     "horsepower",
@@ -28,7 +29,7 @@ NUMERICAS = [
     "model_year",
 ]
 
-EJEMPLO = {
+EXAMPLE = {
     "cylinders": 4,
     "displacement": 140.0,
     "horsepower": 90.0,
@@ -40,7 +41,7 @@ EJEMPLO = {
 
 
 def preparar_autos(tabla):
-    tabla = tabla[ENTRADAS].copy()
+    tabla = tabla[INPUTS].copy()
     tabla["horsepower"] = pd.to_numeric(tabla["horsepower"], errors="coerce")
     tabla.loc[tabla["horsepower"] <= 0, "horsepower"] = np.nan
     tabla["origin"] = tabla["origin"].str.strip().str.lower()
@@ -63,7 +64,7 @@ def construir_pipeline(modelo="knn", vecinos=5):
     )
     columnas = ColumnTransformer(
         [
-            ("numericas", numericas, NUMERICAS),
+            ("numericas", numericas, NUMERICS),
             ("categoricas", categoricas, ["origin"]),
         ],
         remainder="drop",

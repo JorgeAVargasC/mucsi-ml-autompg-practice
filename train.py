@@ -12,7 +12,7 @@ from sklearn.model_selection import KFold, cross_val_score, train_test_split
 import mlflow
 import mlflow.sklearn
 
-from model import EJEMPLO, ENTRADAS, SEED, URL_AUTOS, construir_pipeline
+from model import EXAMPLE, INPUTS, SEED, URL_AUTOS, construir_pipeline
 
 
 def train(name, neighbors):
@@ -22,7 +22,7 @@ def train(name, neighbors):
     data = pd.read_csv(io.BytesIO(content))
 
     dev, _ = train_test_split(data, test_size=0.2, random_state=SEED)
-    X, y = dev[ENTRADAS], dev["mpg"]
+    X, y = dev[INPUTS], dev["mpg"]
 
     folds = list(KFold(n_splits=3, shuffle=True, random_state=SEED).split(X))
 
@@ -40,7 +40,7 @@ def train(name, neighbors):
 
     pipeline.fit(X, y)
 
-    example = pd.DataFrame([EJEMPLO])
+    example = pd.DataFrame([EXAMPLE])
     for col in example.columns.difference(["origin"]):
         example[col] = example[col].astype(float)
 
@@ -56,38 +56,37 @@ if __name__ == "__main__":
     mlflow.set_tracking_uri("http://127.0.0.1:5000")
     mlflow.set_experiment("AUTO MPG")
 
-    with mlflow.start_run() as run:
-        pipeline, maes, digest, example = train(args.model, args.neighbors)
-        params = {"model:": args.model, "seed": SEED, "folds": 3}
-
-    if args.model == "knn":
-        params["neighbors"] = args.neighbors
-
-    mlflow.log_params(params)
-    mlflow.log_metrics({"mae_cv": float(maes.mean()), "std_cv": float(maes.std())})
-
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 
-    mlflow.set_tags({"git_commit": commit, "data_sha256": digest})
-    mlflow.log_dict({"mae_for_fold": maes.tolist()}, "cv.json")
+    with mlflow.start_run() as run:
+        pipeline, maes, digest, example = train(args.model, args.neighbors)
 
-    info = mlflow.sklearn.log_model(
-        pipeline,
-        name="pipeline",
-        code_paths=["model.py"],
-        input_example=example,
-        pip_requirements=["scikit-learn", "pandas", "mlflow"],
-    )
+        params = {"model": args.model, "seed": SEED, "folds": 3}
+        if args.model == "knn":
+            params["neighbors"] = args.neighbors
 
-    candidate = {
-        "run_id": run.info.run_id,
-        "model_uri": info.model_uri,
-        "params": params,
-        "mae_cv": float(maes.mean()),
-        "datos_sha256": digest,
-        "git_commit": commit,
-        "prediction_control": float(pipeline.predict(example)[0]),
-    }
+        mlflow.log_params(params)
+        mlflow.log_metrics({"mae_cv": float(maes.mean()), "std_cv": float(maes.std())})
+        mlflow.set_tags({"git_commit": commit, "data_sha256": digest})
+        mlflow.log_dict({"mae_for_fold": maes.tolist()}, "cv.json")
+
+        info = mlflow.sklearn.log_model(
+            pipeline,
+            name="pipeline",
+            code_paths=["model.py"],
+            input_example=example,
+            pip_requirements=["scikit-learn", "pandas", "mlflow"],
+        )
+
+        candidate = {
+            "run_id": run.info.run_id,
+            "model_uri": info.model_uri,
+            "params": params,
+            "mae_cv": float(maes.mean()),
+            "datos_sha256": digest,
+            "git_commit": commit,
+            "prediction_control": float(pipeline.predict(example)[0]),
+        }
 
     Path("artifacts").mkdir(exist_ok=True)
     path = Path("artifacts") / "candidate.json"
