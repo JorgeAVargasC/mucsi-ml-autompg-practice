@@ -10,6 +10,8 @@ from predict import load_model
 
 class Vehicle(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
+    
+    model_year: int = Field(ge=70, le=85)
     cylinders: int = Field(ge=1, le=16)
     displacement: float = Field(gt=0)
     horsepower: float | None = Field(default=None, gt=0)
