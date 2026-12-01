@@ -53,7 +53,7 @@ if __name__ == "__main__":
     parser.add_argument("--neighbors", type=int, default=5)
     args = parser.parse_args()
 
-    mlflow.set_tracking_uri("https://127.0.0.1:5000")
+    mlflow.set_tracking_uri("http://127.0.0.1:5000")
     mlflow.set_experiment("AUTO MPG")
 
     with mlflow.start_run() as run:
