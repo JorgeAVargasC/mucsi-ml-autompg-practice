@@ -9,8 +9,25 @@ from predict import load_model
 
 
 class Vehicle(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
-    
+    model_config = ConfigDict(
+        extra="forbid",
+        strict=True,
+        allow_inf_nan=False,
+        json_schema_extra={
+            "examples": [
+                {
+                    "cylinders": 4,
+                    "displacement": 140.0,
+                    "horsepower": 90.0,
+                    "weight": 2500.0,
+                    "acceleration": 75.0,
+                    "model_year": 78,
+                    "origin": "usa",
+                }
+            ]
+        },
+    )
+
     model_year: int = Field(ge=70, le=85)
     cylinders: int = Field(ge=1, le=16)
     displacement: float = Field(gt=0)
