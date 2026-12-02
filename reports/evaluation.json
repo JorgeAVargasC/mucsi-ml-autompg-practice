@@ -1,0 +1,31 @@
+{
+  "run_id": "4bfac808a0e647d692f665a4dc01279e",
+  "name": "evaluation",
+  "timestamp": "2026-12-02T18:52:32.506423+00:00",
+  "data_sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+  "model_params": {
+    "model": "knn",
+    "seed": 42,
+    "folds": 3,
+    "neighbors": 5
+  },
+  "result": {
+    "mae_mpg": 1.8700000000000003,
+    "rmse_mpg": 2.303935762993404,
+    "r2": 0.9012744821903904,
+    "by_origin": {
+      "europe": {
+        "n": 14,
+        "mae_mpg": 2.5071428571428576
+      },
+      "japan": {
+        "n": 13,
+        "mae_mpg": 1.8984615384615373
+      },
+      "usa": {
+        "n": 53,
+        "mae_mpg": 1.6947169811320757
+      }
+    }
+  }
+}

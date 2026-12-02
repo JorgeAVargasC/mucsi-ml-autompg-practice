@@ -20,7 +20,7 @@ class Vehicle(BaseModel):
                     "displacement": 140.0,
                     "horsepower": 90.0,
                     "weight": 2500.0,
-                    "acceleration": 75.0,
+                    "acceleration": 16.0,
                     "model_year": 78,
                     "origin": "usa",
                 }
@@ -33,7 +33,7 @@ class Vehicle(BaseModel):
     displacement: float = Field(gt=0)
     horsepower: float | None = Field(default=None, gt=0)
     weight: float = Field(gt=0, description="Weight in pounds")
-    acceleration: float = Field(ge=70, le=82)
+    acceleration: float = Field(gt=0, le=50)
     origin: Literal["usa", "europe", "japan"]
 
 

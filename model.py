@@ -8,7 +8,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 SEED = 42
-URL_AUTOS = "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv"
+URL_VEHICLES = "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv"
 
 INPUTS = [
     "cylinders",
@@ -38,6 +38,8 @@ EXAMPLE = {
     "model_year": 78,
     "origin": "usa",
 }
+
+TARGET = "mpg"
 
 
 def preparar_autos(tabla):

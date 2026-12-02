@@ -12,11 +12,11 @@ from sklearn.model_selection import KFold, cross_val_score, train_test_split
 import mlflow
 import mlflow.sklearn
 
-from model import EXAMPLE, INPUTS, SEED, URL_AUTOS, construir_pipeline
+from model import EXAMPLE, INPUTS, SEED, URL_VEHICLES, construir_pipeline
 
 
 def train(name, neighbors):
-    with urlopen(URL_AUTOS, timeout=30) as res:
+    with urlopen(URL_VEHICLES, timeout=30) as res:
         content = res.read()
     digest = hashlib.sha256(content).hexdigest()
     data = pd.read_csv(io.BytesIO(content))

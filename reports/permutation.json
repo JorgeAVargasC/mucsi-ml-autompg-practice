@@ -1,0 +1,49 @@
+{
+  "run_id": "4bfac808a0e647d692f665a4dc01279e",
+  "name": "permutation",
+  "timestamp": "2026-12-02T18:52:32.890310+00:00",
+  "data_sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+  "model_params": {
+    "model": "knn",
+    "seed": 42,
+    "folds": 3,
+    "neighbors": 5
+  },
+  "result": [
+    {
+      "feature": "model_year",
+      "importance_mean": 1.4865312499999996,
+      "importance_std": 0.1939645762399349
+    },
+    {
+      "feature": "weight",
+      "importance_mean": 0.8695312499999996,
+      "importance_std": 0.2111707483553
+    },
+    {
+      "feature": "horsepower",
+      "importance_mean": 0.6144999999999997,
+      "importance_std": 0.11563871540275787
+    },
+    {
+      "feature": "cylinders",
+      "importance_mean": 0.5793749999999998,
+      "importance_std": 0.23528709192176286
+    },
+    {
+      "feature": "displacement",
+      "importance_mean": 0.4139062499999998,
+      "importance_std": 0.16055795962342537
+    },
+    {
+      "feature": "acceleration",
+      "importance_mean": 0.3186562499999998,
+      "importance_std": 0.0619490639431904
+    },
+    {
+      "feature": "origin",
+      "importance_mean": 0.19696874999999986,
+      "importance_std": 0.08633704280862022
+    }
+  ]
+}
