@@ -1,0 +1,57 @@
+{
+  "run_id": "4bfac808a0e647d692f665a4dc01279e",
+  "name": "monitoring",
+  "timestamp": "2026-12-03T14:40:38.168953+00:00",
+  "data_sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+  "model_params": {
+    "model": "knn",
+    "seed": 42,
+    "folds": 3,
+    "neighbors": 5
+  },
+  "result": {
+    "simulation": true,
+    "policies": {
+      "n_min": 20,
+      "z_max_weight": 0.5,
+      "hp_max_missing": 0.1,
+      "mae_max_mpg": 3.0
+    },
+    "scenarios": {
+      "control": {
+        "n": 80,
+        "alerts": [],
+        "z_weight": 0.008351386629746564,
+        "nulls_hp": 0.0125,
+        "mae_mpg": 1.8700000000000003
+      },
+      "weight_without_labels": {
+        "n": 80,
+        "alerts": [
+          "weight_change"
+        ],
+        "z_weight": 1.438122865537373,
+        "nulls_hp": 0.0125,
+        "mae_mpg": null
+      },
+      "error_with_labels": {
+        "n": 80,
+        "alerts": [
+          "high_mae_mpg"
+        ],
+        "z_weight": 0.008351386629746564,
+        "nulls_hp": 0.0125,
+        "mae_mpg": 6.148
+      },
+      "missing_hp": {
+        "n": 80,
+        "alerts": [
+          "high_missing_hp"
+        ],
+        "z_weight": 0.008351386629746564,
+        "nulls_hp": 1.0,
+        "mae_mpg": null
+      }
+    }
+  }
+}

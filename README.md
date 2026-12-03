@@ -59,3 +59,10 @@ selection.json  # run de MLflow elegido para servir
 up.sh           # arranca MLflow y la API
 tests/          # tests de la API
 ```
+
+## Análisis del modelo
+
+Ejecutar: python audit.py; python explain.py; python monitor.py
+
+Resultados: reports/\*. Limites y decisiones: MODELO.md
+Test ya utilizado para diagnostico; no reutilizar para seleccionar otro modelo
